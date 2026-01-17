@@ -40,12 +40,7 @@ export class NotFoundError extends AppError {
     }
 }
 
-// 405 — Method Not Allowed
-export class MethodNotAllowedError extends AppError {
-    constructor(message = "Method not allowed for this endpoint") {
-        super(message, 405);
-    }
-}
+
 
 // 409 — Conflict
 export class ConflictError extends AppError {
@@ -96,12 +91,7 @@ export class ServiceUnavailableError extends AppError {
     }
 }
 
-// 504 — Gateway Timeout
-export class GatewayTimeoutError extends AppError {
-    constructor(message = "Gateway timeout") {
-        super(message, 504);
-    }
-}
+
 
 
 // Global error middleware

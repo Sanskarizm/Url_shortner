@@ -1,47 +1,40 @@
 
 import ShortUrlService from "../services/shorturl.services.js";
-// import { getAllUrlsFromDao, getUrlShortnerFromDao } from "../dao/shorturl.dao.js";
+import { catchAsync } from "../utils/catchAsync.js";
+import { ValidationError } from "../utils/errorHandler.js";
 
-export const shortUrlRedirect = async (req, res) => {
-    try {
-        const { id } = req.params;
-        if (!id) return res.status(404).send({ message: "NOT FOUND"});
+// 1️⃣ Redirect Short URL
+export const shortUrlRedirect = catchAsync(async (req, res) => {
 
-        const docs = await ShortUrlService.getRedirectedUrl(id);
-        console.log("red",docs);
-        return res.status(200).redirect(docs);
-    } catch (error) {
-        return res.status(500).send({
-            message: "Internal server error",
-            error: error.message
-        });
-    }
-};
+    const { id } = req.params;
+    if (!id) throw new ValidationError("User ID is required");
 
-export const getShortUrls = async (req, res) => {
-    try {
-        const docs = await ShortUrlService.getAll()
-        return res.status(200).send(docs);
-    } catch (error) {
-        return res.status(500).send({
-            message: "Internal server error",
-            err:error.message
-        });
-    }
-};
+    const docs = await ShortUrlService.getRedirectedUrl(id);
 
-export const createShortUrls = async (req, res) => {
-   try {
-     const {url} = req.body
+    return res.status(200).redirect(docs);
+
+});
+
+// 2️⃣ Get All Short URLs
+export const getShortUrls = catchAsync(async (req, res) => {
+
+    const docs = await ShortUrlService.getAll()
+    return res.status(200).send(docs);
+
+});
+
+
+// 3️⃣ Create a New Short URL
+export const createShortUrls = catchAsync(async (req, res, next) => {
+    const body = req.body || {}; 
+    const { url } = body;
+
+    if (!url) throw new ValidationError("URL is required")
     const newUrl = await ShortUrlService.createShortUrl(url);
- 
-    if (!newUrl) {
-        return res.status(400).json({ error: "Facing problem in generating ID." });
-    }
+
+    if (!newUrl) throw new ValidationError("Facing problem in generating ID.")
 
     return res.status(200).send(newUrl);
-} catch (err) {
-       return res.status(200).send({err:err.message});
-    
-   }
-};
+
+});
+

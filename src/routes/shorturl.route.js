@@ -1,4 +1,5 @@
-import { Router } from "express"
+import { Router } from "express";
+
 import { shortUrlRedirect, getShortUrls, createShortUrls } from "../controllers/shorturl.controller.js";
 
 const router = Router();
@@ -6,7 +7,7 @@ const router = Router();
 // GET redirect
 router.get("/:id", shortUrlRedirect)
 
-// // GET LIST
+// GET LIST
 router.get("/", getShortUrls)
 
 // POST create short URL

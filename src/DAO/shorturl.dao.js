@@ -1,7 +1,9 @@
 import UrlModel from "../models/shorturl.model.js";
+import { catchAsync } from "../utils/catchAsync.js";
 
 
-export const saveShortUrlWithOutUserDao = async (shortUrl, longUrl) => {
+
+export const saveShortUrlWithOutUserDao =  async (shortUrl, longUrl) => {
 
     const newUrl = new UrlModel({
         full_url: longUrl,
@@ -13,6 +15,8 @@ export const saveShortUrlWithOutUserDao = async (shortUrl, longUrl) => {
     return savedUrl
 
 }
+
+
 export const saveShortUrlWithUserDao = async (shortUrl, longUrl, userId) => {
 
     const newUrl = new UrlModel({
@@ -36,4 +40,8 @@ export const getUrlShortnerFromDao = async (id) => {
 
 export const getAllUrlsFromDao = async (id) => {
     return await UrlModel.find();
+}
+
+export const findShortUrlByCodeFromDao = async (shortCode)=>{
+    return await UrlModel.findOne({short_url:shortCode});
 }
